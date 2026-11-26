@@ -1,0 +1,44 @@
+<!-- Shared page shell: child templates provide the title and main content blocks. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Character encoding and viewport settings keep text and layout consistent across devices. -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}MUNCH.{% endblock %}</title>
+<!-- Shared styles for the site and recipe detail pages. -->
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='recipe-detail.css') }}">
+<!-- Inline SVG keeps the site icon self-contained without an extra static file. -->
+<link rel="icon"
+href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100
+100'><text y='.9em' font-size='90'>  🍴</text></svg>">
+</head>
+<body>
+
+<!-- Site-wide navigation; account links reflect the visitor's login state. -->
+<nav class="navbar">
+ <a href="{{ url_for('index') }}" class="logo">  🍴 MUNCH.</a>
+ <div class="nav-links">
+     <a href="{{ url_for('search_recipes') }}">Search &amp; Filter</a>
+   <a href="{{ url_for('browse_recipes') }}">Browse Recipes</a>
+
+   <a href="{{ url_for('meal_planner') }}">Meal Planner</a>
+   {% if current_user.is_authenticated %}
+        <a href="{{ url_for('logout') }}">Logout ({{ current_user.username }})</a>
+   {% else %}
+        <a class="nav-button" href="{{ url_for('login') }}">Login</a>
+        <a class="nav-button nav-button-primary" href="{{ url_for('register') }}">Register</a>
+   {% endif %}
+ </div>
+</nav>
+
+<!-- Child templates replace this block with page-specific content. -->
+<main class="container">
+ {% block content %}{% endblock %}
+</main>
+
+</body>
+</html>
+
+

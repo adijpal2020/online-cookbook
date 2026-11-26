@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}MUNCH.{% endblock %}
+{% block content %}
+<header class="page-heading">
+ <h1>Browse Recipes</h1>
+ <p class="subtitle">Explore the collection and open a recipe to see its ingredients and instructions.</p>
+</header>
+
+<!-- Render each recipe as a linked card, with a fallback when no image is available. -->
+<div class="recipe-grid">
+ {% for recipe in recipes %}
+ <a href="{{ url_for('recipe', recipe_id=recipe['recipe_id']) }}" class="recipe-card-link">
+   <article class="recipe-card">
+     {% if recipe['image_file'] %}
+     <img src="{{ recipe['image_file'] }}" alt="" class="recipe-card-image">
+     {% else %}
+     <div class="recipe-card-placeholder" aria-hidden="true">🍽️</div>
+     {% endif %}
+     <div class="recipe-card-body">
+       <h2>{{ recipe['title'] }}</h2>
+       <p>{{ recipe['category'] or 'Recipe' }} · {{ recipe['cook_time'] or '—' }} min · {{ recipe['difficulty'] or 'Difficulty not set' }}</p>
+     </div>
+   </article>
+ </a>
+ {% else %}
+ <p class="empty-state">There are no recipes to browse yet.</p>
+ {% endfor %}
+</div>
+{% endblock %}

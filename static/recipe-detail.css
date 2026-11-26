@@ -1,0 +1,145 @@
+.recipe-detail {
+max-width: 1500px;
+margin: 0 auto;
+padding: 30px;
+}
+
+.recipe-name-box {
+font-size: 28px;
+margin-bottom: 56px;
+text-align: left;
+text-decoration: underline;
+color: #3E2723;
+}
+
+.recipe-detail-columns {
+display: flex;
+gap: 50px;
+margin-bottom: 30px;
+}
+
+.recipe-column {
+display: flex;
+flex-direction: column;
+}
+
+.recipe-media-col {
+gap: 20px;
+}
+
+.recipe-ingredients-col {
+width: 300px;
+flex-shrink: 0;
+}
+
+.recipe-ingredients-col h2 {
+font-size: 16px;
+margin-bottom: 15px;
+color: #3E2723;
+}
+
+.ingredient-list {
+list-style-position: outside;
+line-height: 2;
+text-align: left;
+margin-left: 0;
+padding-left: 20px;
+}
+
+.ingredient-list li {
+margin-bottom: 10px;
+}
+
+.recipe-instructions-col {
+flex: 1;
+min-width: 300px;
+}
+
+.recipe-instructions-col h2 {
+font-size: 16px;
+margin-bottom: 15px;
+color: #3E2723;
+}
+
+.recipe-instructions {
+line-height: 2;
+text-align: justify;
+color: #3E2723;
+}
+
+.recipe-stats-box {
+padding: 16px;
+background-color: #FFFEF5;
+border-radius: 10px;
+max-width: 275px;
+border-left: 4px solid #D24558;
+}
+
+.recipe-stats-box p {
+margin-bottom: 5px;
+color: #3E2723;
+font-size: 15px;
+text-align: left;
+line-height: 2;
+}
+
+.rating-form {
+display: inline-flex;
+max-width: none;
+margin: 0;
+}
+
+.rating-box {
+display: flex;
+justify-content: left;
+line-height: 2;
+gap: 8px;
+width: 100%;
+text-align: left;
+}
+
+.like-total {
+line-height: 1;
+}
+
+.rating-form .like-button {
+min-width: 0;
+padding: 4px 7px;
+}
+
+.btn-rating {
+display: inline-block;
+width: auto;
+min-width: 112px;
+background: white;
+border: 1px solid #D24558;
+border-radius: 8px;
+padding: 5px 9px;
+font-size: 13px;
+font-family: inherit;
+line-height: 2;
+
+cursor: pointer;
+}
+
+.btn-rating:hover {
+background: #f4f6fa
+}
+
+.recipe-actions {
+display: flex;
+gap: 8px;
+margin-top: 12px;
+}
+
+.recipe-actions form {
+width: auto;
+max-width: none;
+margin: 0;
+}
+
+.recipe-actions a {
+color: #3E2723;
+text-align: left;
+text-decoration: none;
+}

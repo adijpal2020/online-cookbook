@@ -1,0 +1,35 @@
+<!-- Reuse the shared navigation and styles, with login content below. -->
+{% extends 'base.html' %}
+{% block title %}MUNCH.{% endblock %}
+
+{% block content %}
+
+<!-- Login heading and any authentication feedback from Flask. -->
+<h1>Login to Existing Account</h1>
+
+<!-- Flash messages report failed sign-in attempts without exposing credentials. -->
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+{% for message in messages %}
+  <p style="color:red;">{{ message }}</p>
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+<!-- Submit the account email and password to the login route. -->
+<form method="POST">
+<div class="form-group">
+<label for="email">Email</label>
+<input type="email" id="email" name="email" required>
+</div>
+
+<div class="form-group">
+<label for="password">Password</label>
+<input type="password" id="password" name="password" required>
+</div>
+
+<!-- Submit credentials for authentication. -->
+<button type="submit" class="btn-primary">Login</button>
+</form>
+
+{% endblock %}

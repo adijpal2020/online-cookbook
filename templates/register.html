@@ -1,0 +1,39 @@
+<!-- Reuse the shared navigation and styles, with registration content below. -->
+{% extends 'base.html' %}
+{% block title %}MUNCH.{% endblock %}
+
+{% block content %}
+
+<!-- Account creation heading and any validation feedback from Flask. -->
+<h1>Create a New Account</h1>
+
+<!-- Flash messages report issues such as an already-used username or email. -->
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+{% for message in messages %}
+  <p style="color:red;">{{ message }}</p>
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+<!-- Required identity and password fields are submitted to the registration route. -->
+<form method="POST">
+<div class="form-group">
+<label for="email">Email</label>
+<input type="email" id="email" name="email" required>
+</div>
+
+<div class="form-group">
+<label for="username">Username</label>
+<input type="text" id="username" name="username" required>
+</div>
+
+<div class="form-group">
+<label for="password">Password</label>
+<input type="password" id="password" name="password" required minlength="8">
+</div>
+
+<!-- Submit the entered fields for account creation. -->
+<button type="submit" class="btn-primary">Register</button>
+</form>
+{% endblock %}

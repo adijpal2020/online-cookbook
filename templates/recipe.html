@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block title %}MUNCH.{% endblock %}
+{% block content %}
+
+<div class="recipe-detail">
+<h1 class="recipe-name-box">{{ recipe['title'] }}</h1>
+
+<!-- Recipe content is separated into ingredients, instructions, and media/actions. -->
+<div class="recipe-detail-columns">
+  <div class="recipe-column recipe-ingredients-col">
+    <h2>Ingredients</h2>
+    <ul class="ingredient-list">
+      {% for item in ingredients %}
+           <li>{{ item['quantity'] }} {{ item['name'] }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="recipe-column recipe-instructions-col">
+    <h2>Instructions</h2>
+    <p class="recipe-instructions">{{ recipe['instructions'] }}</p>
+  </div>
+
+  <div class="recipe-column recipe-media-col">
+    <!-- The image is optional; recipe facts and actions remain available without one. -->
+    {% if recipe['image_file'] %}
+      <img src="{{ recipe['image_file'] }}" alt="{{ recipe['title'] }}"
+class="recipe-detail-image">
+    {% endif %}
+
+      <div class="recipe-stats-box">
+         <p><strong>Cook Time:</strong> {{ recipe['cook_time'] }} min</p>
+         <p><strong>Difficulty:</strong> {{ recipe['difficulty'] }}</p>
+         <div class="rating-box">
+            <strong>Likes:</strong>
+            <!-- Only authenticated users can increment the like count. -->
+            {% if current_user.is_authenticated %}
+               <form method="POST" action="{{ url_for('like_recipe',
+recipe_id=recipe['recipe_id']) }}" class="rating-form">
+                <button type="submit" class="btn-rating like-button" aria-label="Like recipe">👍 {{ recipe['likes'] }}</button>
+               </form>
+            {% else %}
+               <span class="like-total">👍 {{ recipe['likes'] }}</span>
+            {% endif %}
+         </div>
+         <div class="recipe-actions">
+            <!-- Signed-in users can toggle saved status; guests are directed to login. -->
+            {% if current_user.is_authenticated %}
+            <form method="POST" action="{{ url_for('toggle_save', recipe_id=recipe['recipe_id']) }}">
+               {% if is_saved %}
+               <button type="submit" class="btn-rating btn-saved">Recipe Saved</button>
+               {% else %}
+               <button type="submit" class="btn-rating">Save Recipe</button>
+               {% endif %}
+            </form>
+            {% else %}
+            <a class="btn-rating" href="{{ url_for('login') }}">Log in to save recipe</a>
+            {% endif %}
+            <button type="button" class="btn-rating" onclick="copyRecipeLink(this)">🔗 Copy Link</button>
+         </div>
+      </div>
+   </div>
+
+</div>
+
+<script>
+// Copy the current recipe URL, briefly confirming success on the triggering button.
+function copyRecipeLink(button) {
+   navigator.clipboard.writeText(window.location.href).then(() => {
+      const originalText = button.textContent;
+      button.textContent = "Link Copied!";
+      setTimeout(() => {
+         button.textContent = originalText;
+      }, 2000);
+   });
+}
+</script>
+
+<a href="{{ url_for('browse_recipes') }}" class="back-link">← All recipes</a>
+</div>
+{% endblock %}

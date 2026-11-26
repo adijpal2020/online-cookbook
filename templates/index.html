@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}MUNCH.{% endblock %}
+{% block content %}
+<!-- Landing banner introduces the recipe collection. -->
+<section class="home-hero">
+ <h1>MUNCH.</h1>
+</section>
+
+<!-- Primary cards route visitors to the main discovery and planning tools. -->
+<section class="home-destinations" aria-label="Explore MUNCH">
+   <a class="destination-card" href="{{ url_for('search_recipes') }}">
+   <span class="destination-icon" aria-hidden="true">🔎</span>
+   <h2>Search &amp; Filter</h2>
+   <p>Find meals by ingredient, category, difficulty, or cook time.</p>
+ </a>
+ <a class="destination-card" href="{{ url_for('browse_recipes') }}">
+   <span class="destination-icon" aria-hidden="true">🥗</span>
+   <h2>Browse Recipes</h2>
+   <p>Scroll through a collection of recipes and find your perfect match.</p>
+ </a>
+ <a class="destination-card" href="{{ url_for('meal_planner') }}">
+   <span class="destination-icon" aria-hidden="true">📅</span>
+   <h2>Meal Planner</h2>
+   <p>Plan breakfast, lunch, and dinner for the upcoming week.</p>
+ </a>
+</section>
+
+{% if current_user.is_authenticated %}
+<!-- Saved recipes are personalized and shown only to the signed-in user. -->
+<section class="home-saved" aria-labelledby="home-saved-heading">
+ <div>
+   <h2 id="home-saved-heading">Saved recipes</h2>
+ </div>
+ {% if sidebar_saved_recipes %}
+   <!-- Each saved title links directly to its recipe detail page. -->
+   <ul>
+     {% for recipe in sidebar_saved_recipes %}
+     <li><a href="{{ url_for('recipe', recipe_id=recipe['recipe_id']) }}">{{ recipe['title'] }}</a></li>
+     {% endfor %}
+   </ul>
+ {% else %}
+   <!-- Explain how to populate this section when the saved list is empty. -->
+   <p>No saved recipes yet. Browse the collection and save a recipe to get started.</p>
+ {% endif %}
+</section>
+{% endif %}
+{% endblock %}

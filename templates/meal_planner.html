@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}MUNCH.{% endblock %}
+{% block content %}
+<h1>Weekly Meal Planner</h1>
+<!-- Week navigation submits ISO dates so the server can calculate adjacent weeks. -->
+<nav class="planner-navigation" aria-label="Choose week">
+  <a href="{{ url_for('meal_planner', week=previous_week) }}">← Previous week</a>
+  <strong>{{ days[0].strftime('%d %b %Y') }} – {{ days[-1].strftime('%d %b %Y') }}</strong>
+  <a href="{{ url_for('meal_planner', week=next_week) }}">Next week →</a>
+</nav>
+{% if not recipes %}
+<!-- Keep the empty state visible when there are no options for any meal slot. -->
+<p class="planner-empty">No recipes are available yet. Import your recipe dataset to start planning meals.</p>
+{% endif %}
+<!-- Each day submits all three meal selectors together as one update. -->
+<div class="planner-grid">
+{% for day in days %}
+<section class="planner-day">
+  <h2>{{ day.strftime('%A') }} <span class="planner-day-date">{{ day.strftime('%d %b') }}</span></h2>
+  <form method="POST" class="planner-slot">
+    <!-- Preserve the selected week and date so POST updates the displayed day. -->
+    <input type="hidden" name="week" value="{{ week }}">
+    <input type="hidden" name="meal_date" value="{{ day.isoformat() }}">
+  {% for meal_type in meal_types %}
+  <!-- Existing entries preselect their recipe; an empty option clears the slot. -->
+  {% set entry = plan.get((day.isoformat(), meal_type)) %}
+    <div class="planner-meal">
+      <label for="meal-{{ day.isoformat() }}-{{ meal_type }}">{{ meal_type }}</label>
+      {% if entry %}<a href="{{ url_for('recipe', recipe_id=entry['recipe_id']) }}">{{ entry['title'] }}</a>{% endif %}
+      <select id="meal-{{ day.isoformat() }}-{{ meal_type }}" name="recipe_id_{{ meal_type }}" {% if not recipes %}disabled{% endif %}>
+      <option value="">Choose meal</option>
+      {% for recipe in recipes %}
+      <option value="{{ recipe['recipe_id'] }}" {% if entry and entry['recipe_id'] == recipe['recipe_id'] %}selected{% endif %}>{{ recipe['title'] }}</option>
+      {% endfor %}
+      </select>
+    </div>
+  {% endfor %}
+    <button class="btn-primary" type="submit" {% if not recipes %}disabled{% endif %}>Save</button>
+  </form>
+</section>
+{% endfor %}
+</div>
+{% endblock %}
